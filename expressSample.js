@@ -14,9 +14,16 @@ app.get('/products', async (request, response) => {
 });
 
 app.get('/products/:id', async (req, res) => {
-   const id = Math.floor(Math.random()*10);
-   const apiResponse = await axios.get(`https://fakestoreapi.com/products/${id}`);
-   res.json(apiResponse.data);
+    const id = Math.floor(Math.random() * 10);
+    const apiResponse = await axios.get(`https://fakestoreapi.com/products/${id}`);
+    res.json(apiResponse.data);
+});
+
+app.get('/file', (req, res) => {
+    fs.readFile('text.txt', 'utf8', (error, data) => {
+        if (error) throw error;
+        res.json(data)
+    })
 })
 
 app.listen(4000, () => console.log("Server is running on http://localhost:4000"));
